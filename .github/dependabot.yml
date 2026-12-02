@@ -8,3 +8,15 @@ updates:
     groups:
       bun-minor-patch:
         update-types: ["minor", "patch"]
+    # Held back: the typings in src/ are generated in lifinance/contracts with TypeChain's
+    # ethers-v5 target, and ethers 6 breaks `bun run build` (Dependabot PR #22). The package
+    # moves to viem `as const` ABIs instead of ethers 6, and drops ethers after that (EXBE-800).
+    ignore:
+      - dependency-name: "ethers"
+        update-types: ["version-update:semver-major"]
+
+  # Keeps the pinned action SHAs in .github/workflows/ up to date.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
