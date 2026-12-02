@@ -27,6 +27,11 @@
       "require": "./dist/GasZipFacet.js",
       "import": "./dist/GasZipFacet.js",
       "types": "./dist/GasZipFacet.d.ts"
+    },
+    "./abis": {
+      "types": "./dist/abis/index.d.ts",
+      "require": "./dist/abis/index.js",
+      "import": "./dist/abis/index.js"
     }
   },
   "files": [

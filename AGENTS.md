@@ -25,7 +25,7 @@ So a fix to a type belongs in the Solidity source or the workflow in `contracts`
 - `dist/`: compiled JS and `.d.ts`, committed (the package is consumed from git, not npm), plus
   `dist/diamond.json` (the diamond ABI).
 - Hand-maintained: `package.json` (dependencies, `exports` for deep imports), `tsconfig.json`,
-  `README.md`, `.github/dependabot.yml`, this file.
+  `README.md`, `.github/dependabot.yml`, `.github/workflows/build.yml`, this file.
 
 ## Commands
 
@@ -35,7 +35,9 @@ bun run build      # tsc into dist/, then copy src/**/*.d.ts into dist/
 ```
 
 `bun run compile` and `bun run copy-dts` are the two halves of `build`. There are no tests and no linter;
-`tsc` passing is the check. The README still shows `yarn`; the publishing workflow and `bun.lock` use Bun.
+`tsc` passing is the check. The Build workflow (`.github/workflows/build.yml`) runs
+`bun install --frozen-lockfile && bun run build` on every PR, with the Bun and Node versions `contracts`
+publishes with. The README still shows `yarn`; the publishing workflow and `bun.lock` use Bun.
 
 ## Env
 
@@ -46,6 +48,11 @@ None. The repo reads no environment variables.
 - Adding a deep import path (like `./GasZipFacet`) means adding it to `exports` in `package.json`; the
   file itself comes from the generator.
 - Do not bump `version` by hand: the workflow derives the next tag from the latest one.
+- ethers stays on v5: the typings come from TypeChain's `ethers-v5` target in `contracts`, and ethers 6
+  breaks the build, so Dependabot ignores ethers majors. The package moves to viem `as const` ABIs
+  instead (EXBE-800).
+- `./abis` in `exports` points to `dist/abis/`, the viem `as const` ABIs that `contracts` generates into
+  `src/abis/` next to the TypeChain output. Until the first tag that has them, the path is empty.
 
 ## Ownership
 
