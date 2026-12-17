@@ -4,8 +4,8 @@
 /* eslint-disable */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Ownable__factory = void 0;
-var ethers_1 = require("ethers");
-var _abi = [
+const ethers_1 = require("ethers");
+const _abi = [
     {
         type: "function",
         name: "owner",
@@ -59,16 +59,13 @@ var _abi = [
         anonymous: false,
     },
 ];
-var Ownable__factory = /** @class */ (function () {
-    function Ownable__factory() {
-    }
-    Ownable__factory.createInterface = function () {
+class Ownable__factory {
+    static createInterface() {
         return new ethers_1.utils.Interface(_abi);
-    };
-    Ownable__factory.connect = function (address, signerOrProvider) {
+    }
+    static connect(address, signerOrProvider) {
         return new ethers_1.Contract(address, _abi, signerOrProvider);
-    };
-    Ownable__factory.abi = _abi;
-    return Ownable__factory;
-}());
+    }
+}
 exports.Ownable__factory = Ownable__factory;
+Ownable__factory.abi = _abi;
