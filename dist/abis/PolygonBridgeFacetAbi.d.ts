@@ -4,12 +4,18 @@ export declare const PolygonBridgeFacetAbi: readonly [{
         readonly name: "_rootChainManager";
         readonly type: "address";
         readonly internalType: "contract IRootChainManager";
-    }, {
-        readonly name: "_erc20Predicate";
-        readonly type: "address";
-        readonly internalType: "address";
     }];
     readonly stateMutability: "nonpayable";
+}, {
+    readonly type: "function";
+    readonly name: "ROOT_CHAIN_MANAGER";
+    readonly inputs: readonly [];
+    readonly outputs: readonly [{
+        readonly name: "";
+        readonly type: "address";
+        readonly internalType: "contract IRootChainManager";
+    }];
+    readonly stateMutability: "view";
 }, {
     readonly type: "function";
     readonly name: "startBridgeTokensViaPolygonBridge";
