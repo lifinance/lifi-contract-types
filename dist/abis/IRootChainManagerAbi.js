@@ -40,7 +40,7 @@ exports.IRootChainManagerAbi = [
     },
     {
         "type": "function",
-        "name": "rootToChildToken",
+        "name": "tokenToType",
         "inputs": [
             {
                 "name": "rootToken",
@@ -50,7 +50,26 @@ exports.IRootChainManagerAbi = [
         ],
         "outputs": [
             {
-                "name": "childToken",
+                "name": "tokenType",
+                "type": "bytes32",
+                "internalType": "bytes32"
+            }
+        ],
+        "stateMutability": "view"
+    },
+    {
+        "type": "function",
+        "name": "typeToPredicate",
+        "inputs": [
+            {
+                "name": "tokenType",
+                "type": "bytes32",
+                "internalType": "bytes32"
+            }
+        ],
+        "outputs": [
+            {
+                "name": "predicate",
                 "type": "address",
                 "internalType": "address"
             }
