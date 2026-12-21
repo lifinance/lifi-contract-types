@@ -69,12 +69,15 @@ export declare namespace LibSwap {
 }
 export interface PolygonBridgeFacetInterface extends utils.Interface {
     functions: {
+        "ROOT_CHAIN_MANAGER()": FunctionFragment;
         "startBridgeTokensViaPolygonBridge((bytes32,string,string,address,address,address,uint256,uint256,bool,bool))": FunctionFragment;
         "swapAndStartBridgeTokensViaPolygonBridge((bytes32,string,string,address,address,address,uint256,uint256,bool,bool),(address,address,address,address,uint256,bytes,bool)[])": FunctionFragment;
     };
-    getFunction(nameOrSignatureOrTopic: "startBridgeTokensViaPolygonBridge" | "swapAndStartBridgeTokensViaPolygonBridge"): FunctionFragment;
+    getFunction(nameOrSignatureOrTopic: "ROOT_CHAIN_MANAGER" | "startBridgeTokensViaPolygonBridge" | "swapAndStartBridgeTokensViaPolygonBridge"): FunctionFragment;
+    encodeFunctionData(functionFragment: "ROOT_CHAIN_MANAGER", values?: undefined): string;
     encodeFunctionData(functionFragment: "startBridgeTokensViaPolygonBridge", values: [ILiFi.BridgeDataStruct]): string;
     encodeFunctionData(functionFragment: "swapAndStartBridgeTokensViaPolygonBridge", values: [ILiFi.BridgeDataStruct, LibSwap.SwapDataStruct[]]): string;
+    decodeFunctionResult(functionFragment: "ROOT_CHAIN_MANAGER", data: BytesLike): Result;
     decodeFunctionResult(functionFragment: "startBridgeTokensViaPolygonBridge", data: BytesLike): Result;
     decodeFunctionResult(functionFragment: "swapAndStartBridgeTokensViaPolygonBridge", data: BytesLike): Result;
     events: {
@@ -229,6 +232,7 @@ export interface PolygonBridgeFacet extends BaseContract {
     once: OnEvent<this>;
     removeListener: OnEvent<this>;
     functions: {
+        ROOT_CHAIN_MANAGER(overrides?: CallOverrides): Promise<[string]>;
         startBridgeTokensViaPolygonBridge(_bridgeData: ILiFi.BridgeDataStruct, overrides?: PayableOverrides & {
             from?: PromiseOrValue<string>;
         }): Promise<ContractTransaction>;
@@ -236,6 +240,7 @@ export interface PolygonBridgeFacet extends BaseContract {
             from?: PromiseOrValue<string>;
         }): Promise<ContractTransaction>;
     };
+    ROOT_CHAIN_MANAGER(overrides?: CallOverrides): Promise<string>;
     startBridgeTokensViaPolygonBridge(_bridgeData: ILiFi.BridgeDataStruct, overrides?: PayableOverrides & {
         from?: PromiseOrValue<string>;
     }): Promise<ContractTransaction>;
@@ -243,6 +248,7 @@ export interface PolygonBridgeFacet extends BaseContract {
         from?: PromiseOrValue<string>;
     }): Promise<ContractTransaction>;
     callStatic: {
+        ROOT_CHAIN_MANAGER(overrides?: CallOverrides): Promise<string>;
         startBridgeTokensViaPolygonBridge(_bridgeData: ILiFi.BridgeDataStruct, overrides?: CallOverrides): Promise<void>;
         swapAndStartBridgeTokensViaPolygonBridge(_bridgeData: ILiFi.BridgeDataStruct, _swapData: LibSwap.SwapDataStruct[], overrides?: CallOverrides): Promise<void>;
     };
@@ -265,6 +271,7 @@ export interface PolygonBridgeFacet extends BaseContract {
         LiFiTransferStarted(bridgeData?: null): LiFiTransferStartedEventFilter;
     };
     estimateGas: {
+        ROOT_CHAIN_MANAGER(overrides?: CallOverrides): Promise<BigNumber>;
         startBridgeTokensViaPolygonBridge(_bridgeData: ILiFi.BridgeDataStruct, overrides?: PayableOverrides & {
             from?: PromiseOrValue<string>;
         }): Promise<BigNumber>;
@@ -273,6 +280,7 @@ export interface PolygonBridgeFacet extends BaseContract {
         }): Promise<BigNumber>;
     };
     populateTransaction: {
+        ROOT_CHAIN_MANAGER(overrides?: CallOverrides): Promise<PopulatedTransaction>;
         startBridgeTokensViaPolygonBridge(_bridgeData: ILiFi.BridgeDataStruct, overrides?: PayableOverrides & {
             from?: PromiseOrValue<string>;
         }): Promise<PopulatedTransaction>;
