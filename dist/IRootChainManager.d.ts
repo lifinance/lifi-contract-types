@@ -6,19 +6,22 @@ export interface IRootChainManagerInterface extends utils.Interface {
     functions: {
         "depositEtherFor(address)": FunctionFragment;
         "depositFor(address,address,bytes)": FunctionFragment;
-        "rootToChildToken(address)": FunctionFragment;
+        "tokenToType(address)": FunctionFragment;
+        "typeToPredicate(bytes32)": FunctionFragment;
     };
-    getFunction(nameOrSignatureOrTopic: "depositEtherFor" | "depositFor" | "rootToChildToken"): FunctionFragment;
+    getFunction(nameOrSignatureOrTopic: "depositEtherFor" | "depositFor" | "tokenToType" | "typeToPredicate"): FunctionFragment;
     encodeFunctionData(functionFragment: "depositEtherFor", values: [PromiseOrValue<string>]): string;
     encodeFunctionData(functionFragment: "depositFor", values: [
         PromiseOrValue<string>,
         PromiseOrValue<string>,
         PromiseOrValue<BytesLike>
     ]): string;
-    encodeFunctionData(functionFragment: "rootToChildToken", values: [PromiseOrValue<string>]): string;
+    encodeFunctionData(functionFragment: "tokenToType", values: [PromiseOrValue<string>]): string;
+    encodeFunctionData(functionFragment: "typeToPredicate", values: [PromiseOrValue<BytesLike>]): string;
     decodeFunctionResult(functionFragment: "depositEtherFor", data: BytesLike): Result;
     decodeFunctionResult(functionFragment: "depositFor", data: BytesLike): Result;
-    decodeFunctionResult(functionFragment: "rootToChildToken", data: BytesLike): Result;
+    decodeFunctionResult(functionFragment: "tokenToType", data: BytesLike): Result;
+    decodeFunctionResult(functionFragment: "typeToPredicate", data: BytesLike): Result;
     events: {};
 }
 export interface IRootChainManager extends BaseContract {
@@ -42,8 +45,11 @@ export interface IRootChainManager extends BaseContract {
         depositFor(user: PromiseOrValue<string>, rootToken: PromiseOrValue<string>, depositData: PromiseOrValue<BytesLike>, overrides?: Overrides & {
             from?: PromiseOrValue<string>;
         }): Promise<ContractTransaction>;
-        rootToChildToken(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<[string] & {
-            childToken: string;
+        tokenToType(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<[string] & {
+            tokenType: string;
+        }>;
+        typeToPredicate(tokenType: PromiseOrValue<BytesLike>, overrides?: CallOverrides): Promise<[string] & {
+            predicate: string;
         }>;
     };
     depositEtherFor(user: PromiseOrValue<string>, overrides?: PayableOverrides & {
@@ -52,11 +58,13 @@ export interface IRootChainManager extends BaseContract {
     depositFor(user: PromiseOrValue<string>, rootToken: PromiseOrValue<string>, depositData: PromiseOrValue<BytesLike>, overrides?: Overrides & {
         from?: PromiseOrValue<string>;
     }): Promise<ContractTransaction>;
-    rootToChildToken(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<string>;
+    tokenToType(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<string>;
+    typeToPredicate(tokenType: PromiseOrValue<BytesLike>, overrides?: CallOverrides): Promise<string>;
     callStatic: {
         depositEtherFor(user: PromiseOrValue<string>, overrides?: CallOverrides): Promise<void>;
         depositFor(user: PromiseOrValue<string>, rootToken: PromiseOrValue<string>, depositData: PromiseOrValue<BytesLike>, overrides?: CallOverrides): Promise<void>;
-        rootToChildToken(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<string>;
+        tokenToType(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<string>;
+        typeToPredicate(tokenType: PromiseOrValue<BytesLike>, overrides?: CallOverrides): Promise<string>;
     };
     filters: {};
     estimateGas: {
@@ -66,7 +74,8 @@ export interface IRootChainManager extends BaseContract {
         depositFor(user: PromiseOrValue<string>, rootToken: PromiseOrValue<string>, depositData: PromiseOrValue<BytesLike>, overrides?: Overrides & {
             from?: PromiseOrValue<string>;
         }): Promise<BigNumber>;
-        rootToChildToken(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<BigNumber>;
+        tokenToType(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<BigNumber>;
+        typeToPredicate(tokenType: PromiseOrValue<BytesLike>, overrides?: CallOverrides): Promise<BigNumber>;
     };
     populateTransaction: {
         depositEtherFor(user: PromiseOrValue<string>, overrides?: PayableOverrides & {
@@ -75,6 +84,7 @@ export interface IRootChainManager extends BaseContract {
         depositFor(user: PromiseOrValue<string>, rootToken: PromiseOrValue<string>, depositData: PromiseOrValue<BytesLike>, overrides?: Overrides & {
             from?: PromiseOrValue<string>;
         }): Promise<PopulatedTransaction>;
-        rootToChildToken(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<PopulatedTransaction>;
+        tokenToType(rootToken: PromiseOrValue<string>, overrides?: CallOverrides): Promise<PopulatedTransaction>;
+        typeToPredicate(tokenType: PromiseOrValue<BytesLike>, overrides?: CallOverrides): Promise<PopulatedTransaction>;
     };
 }

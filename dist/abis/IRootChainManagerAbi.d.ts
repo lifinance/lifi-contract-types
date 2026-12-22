@@ -28,14 +28,28 @@ export declare const IRootChainManagerAbi: readonly [{
     readonly stateMutability: "nonpayable";
 }, {
     readonly type: "function";
-    readonly name: "rootToChildToken";
+    readonly name: "tokenToType";
     readonly inputs: readonly [{
         readonly name: "rootToken";
         readonly type: "address";
         readonly internalType: "address";
     }];
     readonly outputs: readonly [{
-        readonly name: "childToken";
+        readonly name: "tokenType";
+        readonly type: "bytes32";
+        readonly internalType: "bytes32";
+    }];
+    readonly stateMutability: "view";
+}, {
+    readonly type: "function";
+    readonly name: "typeToPredicate";
+    readonly inputs: readonly [{
+        readonly name: "tokenType";
+        readonly type: "bytes32";
+        readonly internalType: "bytes32";
+    }];
+    readonly outputs: readonly [{
+        readonly name: "predicate";
         readonly type: "address";
         readonly internalType: "address";
     }];
