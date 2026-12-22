@@ -9,14 +9,22 @@ exports.PolygonBridgeFacetAbi = [
                 "name": "_rootChainManager",
                 "type": "address",
                 "internalType": "contract IRootChainManager"
-            },
-            {
-                "name": "_erc20Predicate",
-                "type": "address",
-                "internalType": "address"
             }
         ],
         "stateMutability": "nonpayable"
+    },
+    {
+        "type": "function",
+        "name": "ROOT_CHAIN_MANAGER",
+        "inputs": [],
+        "outputs": [
+            {
+                "name": "",
+                "type": "address",
+                "internalType": "contract IRootChainManager"
+            }
+        ],
+        "stateMutability": "view"
     },
     {
         "type": "function",

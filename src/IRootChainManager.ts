@@ -27,14 +27,16 @@ export interface IRootChainManagerInterface extends utils.Interface {
   functions: {
     "depositEtherFor(address)": FunctionFragment;
     "depositFor(address,address,bytes)": FunctionFragment;
-    "rootToChildToken(address)": FunctionFragment;
+    "tokenToType(address)": FunctionFragment;
+    "typeToPredicate(bytes32)": FunctionFragment;
   };
 
   getFunction(
     nameOrSignatureOrTopic:
       | "depositEtherFor"
       | "depositFor"
-      | "rootToChildToken"
+      | "tokenToType"
+      | "typeToPredicate"
   ): FunctionFragment;
 
   encodeFunctionData(
@@ -50,8 +52,12 @@ export interface IRootChainManagerInterface extends utils.Interface {
     ]
   ): string;
   encodeFunctionData(
-    functionFragment: "rootToChildToken",
+    functionFragment: "tokenToType",
     values: [PromiseOrValue<string>]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "typeToPredicate",
+    values: [PromiseOrValue<BytesLike>]
   ): string;
 
   decodeFunctionResult(
@@ -60,7 +66,11 @@ export interface IRootChainManagerInterface extends utils.Interface {
   ): Result;
   decodeFunctionResult(functionFragment: "depositFor", data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "rootToChildToken",
+    functionFragment: "tokenToType",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "typeToPredicate",
     data: BytesLike
   ): Result;
 
@@ -106,10 +116,15 @@ export interface IRootChainManager extends BaseContract {
       overrides?: Overrides & { from?: PromiseOrValue<string> }
     ): Promise<ContractTransaction>;
 
-    rootToChildToken(
+    tokenToType(
       rootToken: PromiseOrValue<string>,
       overrides?: CallOverrides
-    ): Promise<[string] & { childToken: string }>;
+    ): Promise<[string] & { tokenType: string }>;
+
+    typeToPredicate(
+      tokenType: PromiseOrValue<BytesLike>,
+      overrides?: CallOverrides
+    ): Promise<[string] & { predicate: string }>;
   };
 
   depositEtherFor(
@@ -124,8 +139,13 @@ export interface IRootChainManager extends BaseContract {
     overrides?: Overrides & { from?: PromiseOrValue<string> }
   ): Promise<ContractTransaction>;
 
-  rootToChildToken(
+  tokenToType(
     rootToken: PromiseOrValue<string>,
+    overrides?: CallOverrides
+  ): Promise<string>;
+
+  typeToPredicate(
+    tokenType: PromiseOrValue<BytesLike>,
     overrides?: CallOverrides
   ): Promise<string>;
 
@@ -142,8 +162,13 @@ export interface IRootChainManager extends BaseContract {
       overrides?: CallOverrides
     ): Promise<void>;
 
-    rootToChildToken(
+    tokenToType(
       rootToken: PromiseOrValue<string>,
+      overrides?: CallOverrides
+    ): Promise<string>;
+
+    typeToPredicate(
+      tokenType: PromiseOrValue<BytesLike>,
       overrides?: CallOverrides
     ): Promise<string>;
   };
@@ -163,8 +188,13 @@ export interface IRootChainManager extends BaseContract {
       overrides?: Overrides & { from?: PromiseOrValue<string> }
     ): Promise<BigNumber>;
 
-    rootToChildToken(
+    tokenToType(
       rootToken: PromiseOrValue<string>,
+      overrides?: CallOverrides
+    ): Promise<BigNumber>;
+
+    typeToPredicate(
+      tokenType: PromiseOrValue<BytesLike>,
       overrides?: CallOverrides
     ): Promise<BigNumber>;
   };
@@ -182,8 +212,13 @@ export interface IRootChainManager extends BaseContract {
       overrides?: Overrides & { from?: PromiseOrValue<string> }
     ): Promise<PopulatedTransaction>;
 
-    rootToChildToken(
+    tokenToType(
       rootToken: PromiseOrValue<string>,
+      overrides?: CallOverrides
+    ): Promise<PopulatedTransaction>;
+
+    typeToPredicate(
+      tokenType: PromiseOrValue<BytesLike>,
       overrides?: CallOverrides
     ): Promise<PopulatedTransaction>;
   };
