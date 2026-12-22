@@ -44,7 +44,7 @@ const _abi = [
     },
     {
         type: "function",
-        name: "rootToChildToken",
+        name: "tokenToType",
         inputs: [
             {
                 name: "rootToken",
@@ -54,7 +54,26 @@ const _abi = [
         ],
         outputs: [
             {
-                name: "childToken",
+                name: "tokenType",
+                type: "bytes32",
+                internalType: "bytes32",
+            },
+        ],
+        stateMutability: "view",
+    },
+    {
+        type: "function",
+        name: "typeToPredicate",
+        inputs: [
+            {
+                name: "tokenType",
+                type: "bytes32",
+                internalType: "bytes32",
+            },
+        ],
+        outputs: [
+            {
+                name: "predicate",
                 type: "address",
                 internalType: "address",
             },
