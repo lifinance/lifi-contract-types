@@ -48,10 +48,10 @@
     "ws": "^8.21.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "copyfiles": "^2.4.1",
-    "minimatch": "^11.0.9",
-    "typescript": "^7.0.2"
+    "minimatch": "^11.0.30",
+    "typescript": "^7.1.2"
   },
   "scripts": {
     "build": "bun run compile && bun run copy-dts",
